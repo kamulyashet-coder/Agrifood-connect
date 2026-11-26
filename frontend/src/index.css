@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{font-family:"DM Sans",sans-serif;color:#263b2b;background:#fbf8ef;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--green:#315c38;--dark:#24472d;--sage:#78966a;--cream:#f5eedc;--paper:#fbf8ef;--ink:#263b2b;--muted:#788174;--line:#e8e6d9;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}img{display:block;max-width:100%}
+.admin-login-link {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e8df;
+}
+
+.admin-login-link p {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #777;
+}
+
+.admin-login-link a {
+  color: #347b45;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-login-link a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,13 @@
+import {useMemo,useState} from "react";
+import {useSearchParams} from "react-router-dom";
+import ProductCard from "../components/ProductCard";
+import {products,categories} from "../data/products";
+export default function Products(){
+ const [params,setParams]=useSearchParams();const [search,setSearch]=useState(params.get("search")||"");const [category,setCategory]=useState(params.get("category")||"All Products");const [sort,setSort]=useState("recommended");
+ const filtered=useMemo(()=>{let list=products.filter(p=>(`${p.name} ${p.category} ${p.seller} ${p.location}`).toLowerCase().includes(search.toLowerCase())&&(category==="All Products"||p.category===category));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);return list},[search,category,sort]);
+ const choose=name=>{setCategory(name);const p=new URLSearchParams(params);name==="All Products"?p.delete("category"):p.set("category",name);setParams(p)};
+ return <main><section className="page-banner"><div className="container banner-inner"><div><span className="eyebrow">THE LOCAL MARKETPLACE</span><h1>Explore fresh <em>goodness.</em></h1><p>Find fresh produce and homemade favourites from people around you.</p></div><div className="banner-emoji">🥬 🍅 🥕</div></div></section>
+ <section className="container listing"><div className="listing-head"><div><span className="eyebrow">HANDPICKED FOR YOUR TABLE</span><h2>Discover products</h2><p>{filtered.length} products to explore</p></div><div className="search-box">⌕ <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search products or sellers..."/><button onClick={()=>setSearch("")}>×</button></div></div>
+ <div className="listing-layout"><aside className="filters"><h3>Categories</h3>{categories.map(c=><button key={c.name} className={category===c.name?"selected":""} onClick={()=>choose(c.name)}><span>{c.icon}</span>{c.name}<b>→</b></button>)}<div className="filter-note">🌱<b>Choose local</b><p>Your choices help local farmers and homegrown businesses grow.</p></div></aside>
+ <div><div className="results-bar"><span>Showing <b>{filtered.length}</b> results</span><label>Sort by <select value={sort} onChange={e=>setSort(e.target.value)}><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>{filtered.length?<div className="product-grid listing-grid">{filtered.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="empty"><span>🥕</span><h3>No products found</h3><p>Try another search or category.</p><button className="button" onClick={()=>{setSearch("");choose("All Products")}}>Clear filters</button></div>}</div></div></section></main>
+}

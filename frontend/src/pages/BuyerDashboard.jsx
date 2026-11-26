@@ -1,0 +1,9 @@
+import {Link,useNavigate} from "react-router-dom";
+export default function BuyerDashboard(){
+ const navigate=useNavigate();let buyer={};try{buyer=JSON.parse(localStorage.getItem("agrifoodBuyer")||"{}")}catch{}const name=buyer.name||(buyer.email?buyer.email.split("@")[0]:"there");
+ const signOut=()=>{localStorage.removeItem("agrifoodBuyer");navigate("/")};
+ return <main className="container dashboard"><div className="dashboard-head"><div><span className="eyebrow">YOUR LITTLE CORNER</span><h1>Hello, <em>{name}!</em> 👋</h1><p>Welcome to your AgriFood Connect buyer space.</p></div><button className="outline-button" onClick={signOut}>Sign out</button></div>
+ <section className="dashboard-hero"><span className="eyebrow">A FRESHER WAY TO SHOP</span><h2>Good food is<br/><em>closer than you think.</em></h2><p>Explore seasonal produce, meet local growers and discover homemade favourites.</p><Link to="/products" className="light-button">Explore products →</Link><span className="dash-art">🥬 🍅 🥕</span></section>
+ <div className="section-head dashboard-section-head"><div><span className="eyebrow">QUICK ACCESS</span><h2>Your shortcuts</h2></div></div><div className="shortcuts"><Link to="/products">🧺 <span><b>Explore products</b><small>Browse fresh local listings</small></span>↗</Link><Link to="/products?category=Vegetables">🥬 <span><b>Fresh vegetables</b><small>Find today's farm produce</small></span>↗</Link><Link to="/products?category=Homemade">🫙 <span><b>Homemade goods</b><small>Discover local makers</small></span>↗</Link></div>
+ <div className="dashboard-note">🌱 <span><b>Your buyer dashboard is ready.</b><br/>Order history, saved products and messages will appear here when the shared order and communication modules are connected.</span></div></main>
+}
